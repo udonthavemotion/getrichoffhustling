@@ -1,23 +1,35 @@
 {
-  "name": "roh-one-page",
+  "name": "rich-off-hustling-store",
   "type": "module",
-  "version": "0.0.1",
+  "version": "1.0.0",
+  "description": "ROH - Rich Off Hustling | Premium Streetwear for the Relentless",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro build",
+    "build": "astro check && astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "check": "astro check"
   },
   "dependencies": {
     "astro": "^4.15.0",
     "@astrojs/tailwind": "^5.1.0",
+    "@astrojs/check": "^0.9.0",
+    "typescript": "^5.5.0",
     "tailwindcss": "^3.4.0"
   },
   "devDependencies": {
-    "@types/node": "^20.0.0"
+    "@types/node": "^20.14.0"
   },
-  "overrides": {
-    "rollup": "^4.0.0"
-  }
+  "keywords": [
+    "streetwear",
+    "ROH",
+    "Rich Off Hustling",
+    "premium fashion",
+    "hustle wear",
+    "astro",
+    "tailwind"
+  ],
+  "author": "ROH Collective",
+  "license": "MIT"
 }

@@ -1,270 +1,554 @@
+<!-- ROH (Rich Off Hustling) - Premium Streetwear One-Page Website -->
 ---
-// Main landing page for ROH (Rich Off Hustlin)
+import ProductCard from '../components/ProductCard.astro';
+import Hero from '../components/Hero.astro';
+import '../styles/global.css';
+import { brandConfig, productTemplate } from '../config/brand.js';
+
+// Use configuration for products and site info
+const products = productTemplate;
+const siteTitle = brandConfig.site.title;
+const siteDescription = brandConfig.site.description;
 ---
 
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="generator" content={Astro.generator} />
-    <title>Rich Off Hustlin - Premium Streetwear</title>
-    <meta name="description" content="Premium streetwear brand featuring exclusive designs and quality apparel." />
-    
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://roh-one-page.vercel.app/" />
-    <meta property="og:title" content="Rich Off Hustlin - Premium Streetwear" />
-    <meta property="og:description" content="Premium streetwear brand featuring exclusive designs and quality apparel." />
-    <meta property="og:image" content="/images/roh-logo.png" />
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=0.8, maximum-scale=1.0, user-scalable=yes">
+  
+  <!-- Primary Favicon - Must be first for maximum compatibility -->
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3">
+  <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico?v=3">
+  <link rel="icon" type="image/png" href="/images/favico/favicon-32x32.png?v=3">
+  
+  <title>{siteTitle}</title>
+  <meta name="description" content={siteDescription}>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="keywords" content={brandConfig.site.keywords}>
+  <meta name="author" content={brandConfig.brand.founder}>
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href={brandConfig.site.url}>
+  
+  <!-- Open Graph / Social Media - Facebook, Instagram, LinkedIn -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content={brandConfig.site.url}>
+  <meta property="og:title" content={siteTitle}>
+  <meta property="og:description" content={siteDescription}>
+  <meta property="og:image" content={brandConfig.site.image}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ROH - Rich Off Hustling Premium Streetwear">
+  <meta property="og:site_name" content={`${brandConfig.brand.fullName} Streetwear`}>
+  <meta property="og:locale" content="en_US">
+  
+  <!-- Facebook Specific -->
+  <meta property="fb:app_id" content="">
+  <meta property="fb:pages" content="">
+  
+  <!-- Instagram -->
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:secure_url" content={brandConfig.site.image}>
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content={brandConfig.site.url}>
+  <meta name="twitter:title" content={siteTitle}>
+  <meta name="twitter:description" content={siteDescription}>
+  <meta name="twitter:image" content={brandConfig.site.image}>
+  <meta name="twitter:image:alt" content="ROH - Rich Off Hustling Premium Streetwear">
+  <meta name="twitter:creator" content={brandConfig.social.twitter}>
+  <meta name="twitter:site" content={brandConfig.social.twitter}>
+  
+  <!-- Snapchat -->
+  <meta name="snapchat:title" content={siteTitle}>
+  <meta name="snapchat:description" content={siteDescription}>
+  <meta name="snapchat:image" content={brandConfig.site.image}>
+  
+  <!-- Pinterest -->
+  <meta name="pinterest:description" content={siteDescription}>
+  <meta name="pinterest:image" content={brandConfig.site.image}>
+  
+  <!-- LinkedIn -->
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ROH - Rich Off Hustling Premium Streetwear">
+  
+  <!-- Additional Mobile & Social Optimization -->
+  <meta name="format-detection" content="telephone=no">
+  <meta name="msapplication-tap-highlight" content="no">
+  <meta name="apple-touch-fullscreen" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ROH">
+  
+  <!-- Favicon Cache Control -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  
+  <!-- WhatsApp -->
+  <meta property="og:image:width" content="300">
+  <meta property="og:image:height" content="300">
+  
+  <!-- Discord -->
+  <meta property="og:image:width" content="600">
+  <meta property="og:image:height" content="600">
+  
+  <!-- Comprehensive Favicon Implementation -->
+  <link rel="icon" type="image/x-icon" href="/images/favico/favicon.ico?v=3">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favico/favicon-16x16.png?v=3">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favico/favicon-32x32.png?v=3">
+  <link rel="icon" type="image/png" sizes="48x48" href="/images/favico/android-chrome-192x192.png?v=3">
+  <link rel="icon" type="image/png" sizes="96x96" href="/images/favico/android-chrome-192x192.png?v=3">
+  <link rel="icon" type="image/png" sizes="128x128" href="/images/favico/android-chrome-192x192.png?v=3">
+  <link rel="icon" type="image/png" sizes="144x144" href="/images/favico/android-chrome-192x192.png?v=3">
+  <link rel="icon" type="image/png" sizes="152x152" href="/images/favico/android-chrome-192x192.png?v=3">
+  <link rel="icon" type="image/png" sizes="180x180" href="/images/favico/apple-touch-icon.png?v=3">
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/favico/android-chrome-192x192.png?v=3">
+  <link rel="icon" type="image/png" sizes="512x512" href="/images/favico/android-chrome-512x512.png?v=3">
+  
+  <!-- Safari Pinned Tab -->
+  <link rel="mask-icon" href="/images/favico/safari-pinned-tab.svg" color="#DC143C">
+  
+  <!-- Additional Favicon Tags for Maximum Compatibility -->
+  <link rel="shortcut icon" href="/images/favico/favicon.ico?v=3">
+  <link rel="icon" href="/images/favico/favicon.ico?v=3">
+  <link rel="apple-touch-icon-precomposed" href="/images/favico/apple-touch-icon.png?v=3">
+  
+  <!-- Root Favicon for Maximum Compatibility -->
+  <link rel="icon" href="/favicon.ico?v=3">
+  <link rel="shortcut icon" href="/favicon.ico?v=3">
+  
+  <!-- Chrome-Specific Favicon Override -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favico/favicon-32x32.png?v=3">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favico/favicon-16x16.png?v=3">
+  
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="/images/favico/site.webmanifest">
+  <meta name="theme-color" content="#DC143C">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ROH">
+  
+  <!-- Windows Tile -->
+  <meta name="msapplication-TileColor" content="#DC143C">
+  <meta name="msapplication-TileImage" content="/images/favico/android-chrome-192x192.png">
+  <meta name="msapplication-config" content="/images/favico/browserconfig.xml">
+  
+  <!-- Android Chrome -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="application-name" content="ROH">
+  
+  <!-- iOS Safari -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ROH">
+  <link rel="apple-touch-startup-image" href="/images/favico/apple-touch-icon.png">
+  
+  <!-- Preconnect for Performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="dns-prefetch" href="//www.google-analytics.com">
+  
+  <!-- Preload Critical Resources -->
+  <link rel="preload" href="/images/favico/favicon.ico" as="image">
+  <link rel="preload" href="/images/favico/favicon-32x32.png" as="image">
+  <link rel="preload" href="/images/favico/android-chrome-192x192.png" as="image">
+  <link rel="preload" href="/images/favico/android-chrome-512x512.png" as="image">
+  <link rel="preload" href={brandConfig.site.image} as="image">
+  
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": `${brandConfig.brand.fullName} Streetwear`,
+      "url": brandConfig.site.url,
+      "logo": `${brandConfig.site.url}${brandConfig.site.logo}`,
+      "sameAs": [
+        brandConfig.social.instagram
+      ],
+      "founder": {
+        "@type": "Person",
+        "name": brandConfig.brand.founder
+      },
+      "description": brandConfig.site.description
+    }
+  </script>
+</head>
 
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://roh-one-page.vercel.app/" />
-    <meta property="twitter:title" content="Rich Off Hustlin - Premium Streetwear" />
-    <meta property="twitter:description" content="Premium streetwear brand featuring exclusive designs and quality apparel." />
-    <meta property="twitter:image" content="/images/roh-logo.png" />
+<body>
+  <!-- Refined Hyper-Minimalistic Teaser Gate -->
+  <div id="teaser-gate" class="refined-gate">
+    <div class="refined-gate-content">
+      <!-- Brand Text -->
+      <h1 class="refined-brand-text">R O H<span class="animated-period">.</span></h1>
+      
+      <!-- Access Subtitle -->
+      <p class="access-subtitle">// ACCESS: RESTRICTED</p>
+      
+      <!-- Brand Logo with Subtle Glow -->
+      <img src="/images/richoffhustlin_transparent.png" alt="ROH Logo" class="refined-logo" aria-label="ROH logo" />
+      
+      <!-- Copy -->
+      <p class="refined-subtitle">ONLY VERIFIED HUSTLERS GAIN ACCESS.</p>
+      
+      <!-- Email Signup (Visible first) -->
+      <div class="refined-email-section" style="display: flex;">
+        <input 
+          type="email" 
+          placeholder="ENTER YOUR EMAIL TO UNLOCK ACCESS"
+          class="refined-email-input"
+          id="teaser-email"
+          aria-label="Email address for exclusive access"
+        />
+        <button class="refined-btn refined-btn-subscribe" id="teaser-email-btn">
+          UNLOCK PASSWORD
+        </button>
+      </div>
+      
+      <!-- Password Entry (Hidden until email entered) -->
+      <div class="refined-password-section" style="display: none;">
+        <input 
+          type="password" 
+          placeholder="ENTER ACCESS CODE"
+          class="refined-password-input"
+          id="teaser-password"
+          aria-label="Password for immediate access"
+        />
+        <button class="refined-btn refined-btn-enter" id="teaser-password-btn">
+          ENTER
+        </button>
+      </div>
+      
+      <!-- Error Display -->
+      <div class="access-error" id="accessError"></div>
+    </div>
+  </div>
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  </head>
-  <body class="bg-black text-white font-sans antialiased">
-    <!-- Navigation -->
-    <nav class="fixed top-0 w-full z-50 bg-black/90 backdrop-blur-sm border-b border-gray-800">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-center justify-between h-16">
-          <div class="flex items-center">
-            <img src="/images/roh-logo.png" alt="ROH Logo" class="h-8 w-auto" />
+  <!-- Store Content (Hidden by default - ALWAYS hidden until password is entered) -->
+  <div id="store-content" class="store-content" style="display: none !important; opacity: 0 !important;">
+    <!-- Header Logo -->
+    <header style="text-align:center; padding:1rem 0;">
+      <img src="/images/richoffhustlin_transparent.png" alt="ROH Logo" style="max-width:140px; margin:auto; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.2));" />
+    </header>
+
+    <!-- Brand Cart Icon -->
+    <button class="cart-icon torch-cart" aria-label="View shopping cart">
+      <span class="cart-letter" aria-hidden="true">{brandConfig.brand.name}<span class="cart-animated-period">.</span></span>
+      <span class="cart-count">0</span>
+    </button>
+
+    <!-- Cart Flyout Drawer -->
+    <div class="cart-drawer" id="cart-drawer">
+      <div class="cart-drawer-content">
+        <div class="cart-header">
+          <h3>Your Arsenal</h3>
+          <button class="cart-close" aria-label="Close cart">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+          <!-- Cart items will be populated by JavaScript -->
+        </div>
+        <div class="cart-footer">
+          <div class="cart-total">
+            <span>Total: $<span id="cart-total">0.00</span></span>
           </div>
-          <div class="hidden md:block">
-            <div class="ml-10 flex items-baseline space-x-4">
-              <a href="#home" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors">Home</a>
-              <a href="#products" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors">Products</a>
-              <a href="#about" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors">About</a>
-              <a href="#contact" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors">Contact</a>
-            </div>
-          </div>
+          <button class="btn btn-primary cart-checkout" id="cart-checkout">
+            <!-- GHL Integration: Sync cart with GoHighLevel funnels for minimal checkout -->
+            BUILD YOUR EMPIRE
+          </button>
         </div>
       </div>
-    </nav>
+    </div>
 
-    <!-- Hero Section -->
-    <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden">
-      <div class="absolute inset-0 bg-gradient-to-br from-gray-900 via-black to-gray-900"></div>
-      <div class="relative z-10 text-center px-4 sm:px-6 lg:px-8">
-        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black mb-6 bg-gradient-to-r from-white via-gray-200 to-gray-400 bg-clip-text text-transparent">
-          RICH OFF HUSTLIN
-        </h1>
-        <p class="text-xl sm:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto">
-          Premium streetwear for those who grind every day. Exclusive designs, uncompromising quality.
-        </p>
-        <div class="space-x-4">
-          <a href="#products" class="inline-block bg-white text-black px-8 py-4 rounded-lg font-semibold text-lg hover:bg-gray-200 transition-colors">
-            Shop Now
-          </a>
-          <a href="#about" class="inline-block border border-white text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white hover:text-black transition-colors">
-            Learn More
-          </a>
-        </div>
-      </div>
-    </section>
+    <!-- Cart Overlay -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+
+    <!-- Enhanced Hero Section -->
+    <Hero />
 
     <!-- Products Section -->
-    <section id="products" class="py-20 bg-gray-900">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-16">
-          <h2 class="text-3xl sm:text-4xl font-bold mb-4">Featured Products</h2>
-          <p class="text-gray-400 text-lg">Discover our latest drops</p>
-        </div>
+    <section class="products" id="products">
+      <div class="container">
+        <h2 style="text-align: center; font-size: 2rem; margin-bottom: 1rem; font-weight: 600; color: var(--text-accent);">
+          {brandConfig.brand.name}<span class="animated-period">.</span> — {brandConfig.products.collectionName}
+        </h2>
+        <p style="text-align: center; font-size: 1rem; margin-bottom: 1.5rem; color: var(--text-primary); opacity: 0.8; font-weight: 400; max-width: 600px; margin-left: auto; margin-right: auto;">
+          LIMITED DROPS. EXCLUSIVE ACCESS. FOR HUSTLERS ONLY.
+        </p>
         
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <!-- Product 1 -->
-          <div class="bg-black rounded-lg overflow-hidden hover:transform hover:scale-105 transition-all duration-300">
-            <div class="aspect-square bg-gray-800 flex items-center justify-center">
-              <span class="text-gray-500">Product Image</span>
-            </div>
-            <div class="p-6">
-              <h3 class="text-xl font-semibold mb-2">ROH Hoodie - Black</h3>
-              <p class="text-gray-400 mb-4">Premium cotton blend hoodie with embroidered logo</p>
-              <div class="flex items-center justify-between">
-                <span class="text-2xl font-bold">$89.99</span>
-                <button class="bg-white text-black px-4 py-2 rounded-lg font-medium hover:bg-gray-200 transition-colors">
-                  Add to Cart
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Product 2 -->
-          <div class="bg-black rounded-lg overflow-hidden hover:transform hover:scale-105 transition-all duration-300">
-            <div class="aspect-square bg-gray-800 flex items-center justify-center">
-              <span class="text-gray-500">Product Image</span>
-            </div>
-            <div class="p-6">
-              <h3 class="text-xl font-semibold mb-2">ROH Tee - White</h3>
-              <p class="text-gray-400 mb-4">Classic fit t-shirt with signature ROH branding</p>
-              <div class="flex items-center justify-between">
-                <span class="text-2xl font-bold">$39.99</span>
-                <button class="bg-white text-black px-4 py-2 rounded-lg font-medium hover:bg-gray-200 transition-colors">
-                  Add to Cart
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Product 3 -->
-          <div class="bg-black rounded-lg overflow-hidden hover:transform hover:scale-105 transition-all duration-300">
-            <div class="aspect-square bg-gray-800 flex items-center justify-center">
-              <span class="text-gray-500">Product Image</span>
-            </div>
-            <div class="p-6">
-              <h3 class="text-xl font-semibold mb-2">ROH Cap - Black</h3>
-              <p class="text-gray-400 mb-4">Adjustable snapback with 3D embroidered logo</p>
-              <div class="flex items-center justify-between">
-                <span class="text-2xl font-bold">$29.99</span>
-                <button class="bg-white text-black px-4 py-2 rounded-lg font-medium hover:bg-gray-200 transition-colors">
-                  Add to Cart
-                </button>
-              </div>
-            </div>
-          </div>
+        <div class="product-grid">
+          {products.map((product) => (
+            <ProductCard {...product} />
+          ))}
         </div>
       </div>
     </section>
 
     <!-- About Section -->
-    <section id="about" class="py-20 bg-black">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <div>
-            <h2 class="text-3xl sm:text-4xl font-bold mb-6">About ROH</h2>
-            <p class="text-gray-300 text-lg mb-6">
-              Rich Off Hustlin represents the grind, the dedication, and the relentless pursuit of success. 
-              Our brand is built for entrepreneurs, creators, and hustlers who understand that success 
-              comes from consistent effort and unwavering determination.
-            </p>
-            <p class="text-gray-300 text-lg mb-8">
-              Every piece in our collection is designed with the modern hustler in mind - comfortable 
-              enough for long work sessions, stylish enough for networking events, and durable enough 
-              to withstand the daily grind.
-            </p>
-            <div class="flex space-x-6">
-              <div class="text-center">
-                <div class="text-2xl font-bold text-white">100%</div>
-                <div class="text-gray-400">Premium Quality</div>
-              </div>
-              <div class="text-center">
-                <div class="text-2xl font-bold text-white">24/7</div>
-                <div class="text-gray-400">Hustle Mindset</div>
-              </div>
-              <div class="text-center">
-                <div class="text-2xl font-bold text-white">∞</div>
-                <div class="text-gray-400">Possibilities</div>
-              </div>
-            </div>
-          </div>
-          <div class="relative">
-            <div class="aspect-square bg-gray-800 rounded-lg flex items-center justify-center">
-              <span class="text-gray-500 text-lg">Brand Image</span>
-            </div>
-          </div>
+    <section class="about" id="about">
+      <div class="container">
+              <div class="mission-content">
+        <div class="about-content">
+          <h2>The Mission</h2>
+          <p>
+            {brandConfig.brand.vision}
+          </p>
+          <p style="margin-top: 1.5rem; font-style: italic;">
+            "{brandConfig.brand.quote}"
+          </p>
         </div>
+      </div>
       </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="py-20 bg-gray-900">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-16">
-          <h2 class="text-3xl sm:text-4xl font-bold mb-4">Get In Touch</h2>
-          <p class="text-gray-400 text-lg">Ready to join the ROH family?</p>
-        </div>
-        
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          <div>
-            <form class="space-y-6">
-              <div>
-                <label for="name" class="block text-sm font-medium text-gray-300 mb-2">Name</label>
-                <input type="text" id="name" name="name" class="w-full px-4 py-3 bg-black border border-gray-700 rounded-lg focus:ring-2 focus:ring-white focus:border-transparent text-white placeholder-gray-500" placeholder="Your name">
-              </div>
-              <div>
-                <label for="email" class="block text-sm font-medium text-gray-300 mb-2">Email</label>
-                <input type="email" id="email" name="email" class="w-full px-4 py-3 bg-black border border-gray-700 rounded-lg focus:ring-2 focus:ring-white focus:border-transparent text-white placeholder-gray-500" placeholder="your@email.com">
-              </div>
-              <div>
-                <label for="message" class="block text-sm font-medium text-gray-300 mb-2">Message</label>
-                <textarea id="message" name="message" rows="4" class="w-full px-4 py-3 bg-black border border-gray-700 rounded-lg focus:ring-2 focus:ring-white focus:border-transparent text-white placeholder-gray-500" placeholder="Tell us about your hustle..."></textarea>
-              </div>
-              <button type="submit" class="w-full bg-white text-black px-6 py-3 rounded-lg font-semibold hover:bg-gray-200 transition-colors">
-                Send Message
-              </button>
-            </form>
+    <!-- Minimal Footer -->
+    <footer class="footer" id="contact">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-brand">
+            <h3>{brandConfig.brand.name}<span class="animated-period">.</span></h3>
           </div>
           
-          <div class="space-y-8">
-            <div>
-              <h3 class="text-xl font-semibold mb-4">Follow the Hustle</h3>
-              <div class="flex space-x-4">
-                <a href="#" class="text-gray-400 hover:text-white transition-colors">
-                  <span class="sr-only">Instagram</span>
-                  <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-                  </svg>
-                </a>
-                <a href="#" class="text-gray-400 hover:text-white transition-colors">
-                  <span class="sr-only">Twitter</span>
-                  <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"/>
-                  </svg>
-                </a>
-              </div>
+          <div class="footer-newsletter">
+            <p style="font-size: 0.9rem; margin-bottom: 1rem; color: var(--text-primary); opacity: 0.8;">COME GET RICH WITH US. GET EXCLUSIVE ACCESS TO NEW DROPS AND HUSTLER INSPIRATION.</p>
+            <div class="email-signup">
+              <input 
+                type="email" 
+                placeholder="YOUR EMAIL"
+                class="email-input"
+                id="email-signup"
+                aria-label="Email address for newsletter signup"
+              />
+              <button class="btn btn-primary" id="signup-btn">
+                COME GET RICH WITH US
+              </button>
             </div>
-            
-            <div>
-              <h3 class="text-xl font-semibold mb-4">Contact Info</h3>
-              <div class="space-y-2 text-gray-300">
-                <p>Email: info@richoffhustlin.com</p>
-                <p>Phone: (555) 123-4567</p>
-                <p>Address: 123 Hustle Ave, Grind City, GC 12345</p>
-              </div>
-            </div>
+          </div>
+          
+          <div class="footer-social">
+            <a href={brandConfig.social.instagram} class="social-link" target="_blank" rel="noopener noreferrer">
+              {brandConfig.social.followText}
+            </a>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-black py-12 border-t border-gray-800">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row items-center justify-between">
-          <div class="flex items-center mb-4 md:mb-0">
-            <img src="/images/roh-logo.png" alt="ROH Logo" class="h-6 w-auto mr-3" />
-            <span class="text-lg font-semibold">Rich Off Hustlin</span>
-          </div>
-          <div class="text-gray-400 text-sm">
-            © 2025 Rich Off Hustlin. All rights reserved.
-          </div>
+        <div class="footer-copyright" style="text-align: center; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid rgba(0,0,0,0.1); font-size: 0.75rem; color: var(--text-primary); opacity: 0.6;">
+          © 2025 Rich Off Hustling (ROH). All rights reserved. Born from the grind. Built for success. Worn by hustlers.
         </div>
       </div>
     </footer>
+  </div> <!-- End store-content -->
 
-    <!-- Smooth Scrolling Script -->
-    <script>
-      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-          e.preventDefault();
-          const target = document.querySelector(this.getAttribute('href'));
-          if (target) {
-            target.scrollIntoView({
-              behavior: 'smooth',
-              block: 'start'
-            });
+  <!-- Brand Configuration for Client Scripts -->
+  <script is:inline define:vars={{ brandConfig }}>
+    window.brandConfig = brandConfig;
+  </script>
+  
+  <!-- SECURITY: Smart auth checking script - runs BEFORE any other scripts -->
+  <script is:inline>
+    // Smart authentication check - respects current session access
+    (function() {
+      // Check if user has valid session access first
+      const hasSessionAccess = sessionStorage.getItem('roh_access_granted');
+      const accessTime = sessionStorage.getItem('roh_access_time');
+      
+      console.log('[ROH SECURITY] Checking session access:', hasSessionAccess, accessTime);
+      
+      // If user has valid session access, show store content immediately
+      if (hasSessionAccess === 'true' && accessTime) {
+        console.log('[ROH SECURITY] Valid session found - showing store content immediately');
+        
+        // Show store content immediately
+        const storeContent = document.getElementById('store-content');
+        const passwordGate = document.getElementById('teaser-gate');
+        
+        if (storeContent) {
+          storeContent.classList.add('access-granted');
+          storeContent.style.setProperty('display', 'block', 'important');
+          storeContent.style.setProperty('visibility', 'visible', 'important');
+          storeContent.style.setProperty('opacity', '1', 'important');
+        }
+        
+        if (passwordGate) {
+          passwordGate.style.setProperty('display', 'none', 'important');
+          passwordGate.style.setProperty('visibility', 'hidden', 'important');
+          passwordGate.style.setProperty('opacity', '0', 'important');
+        }
+        
+        return; // Don't run the rest of the security script
+      }
+      
+      // Clear old/expired auth storage (but preserve session access)
+      const authKeys = [
+        'roh_access', 'roh_access_expires', 'roh_session', 'roh_token',
+        'access_token', 'auth_token', 'session_token', 'user_session',
+        'authenticated', 'logged_in', 'access_granted'
+      ];
+      
+      authKeys.forEach(key => {
+        try {
+          localStorage.removeItem(key);
+          // Don't clear sessionStorage if it contains valid access
+          if (key !== 'roh_access_granted' && key !== 'roh_access_time') {
+            sessionStorage.removeItem(key);
+          }
+        } catch (e) {
+          // Ignore errors
+        }
+      });
+      
+      // Clear auth cookies
+      document.cookie.split(";").forEach(cookie => {
+        const eqPos = cookie.indexOf("=");
+        const name = eqPos > -1 ? cookie.substr(0, eqPos).trim() : cookie.trim();
+        const lowerName = name.toLowerCase();
+        if (lowerName.includes('auth') || lowerName.includes('session') || lowerName.includes('token') || lowerName.includes('access')) {
+          document.cookie = name + "=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/";
+          document.cookie = name + "=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=" + window.location.hostname;
+        }
+      });
+      
+      // Force hide store content and show password gate for new users only
+      const storeContent = document.getElementById('store-content');
+      const passwordGate = document.getElementById('teaser-gate');
+      
+      if (storeContent) {
+        storeContent.classList.remove('access-granted');
+        storeContent.style.setProperty('display', 'none', 'important');
+        storeContent.style.setProperty('visibility', 'hidden', 'important');
+        storeContent.style.setProperty('opacity', '0', 'important');
+      }
+      
+      if (passwordGate) {
+        passwordGate.style.setProperty('display', 'flex', 'important');
+        passwordGate.style.setProperty('opacity', '1', 'important');
+        passwordGate.style.setProperty('visibility', 'visible', 'important');
+      }
+      
+      console.log('[ROH SECURITY] Authentication check complete - Password required for new users');
+    })();
+  </script>
+
+  <!-- Scripts -->
+  <script is:inline src="/cart.js"></script>
+  <script is:inline src="/password.js"></script>
+  
+  <!-- Service Worker Registration for PWA -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js')
+        .then((registration) => {
+          console.log('[ROH] Service Worker registered:', registration);
+        })
+        .catch((error) => {
+          console.log('[ROH] Service Worker registration failed:', error);
+        });
+    }
+  </script>
+  
+  <!-- Minimal Analytics -->
+  <script>
+    // GHL Integration: Track page views
+    // Example: ghl('init', 'GHL_ACCOUNT_ID');
+    console.log('[ROH] Premium gate loaded');
+  </script>
+  
+  <!-- Cache Busting and Brand Cleanup -->
+  <script>
+    // Clear old Brisco/BRISC cache and force ROH branding
+    (function() {
+      const timestamp = Date.now();
+      
+      // Clear old session storage
+      ['brisco_access_granted', 'brisco_access_time', 'brisc_access_granted', 'brisc_access_time'].forEach(key => {
+        sessionStorage.removeItem(key);
+      });
+      
+      // Clear old localStorage
+      ['brisco-cart', 'brisc-cart'].forEach(key => {
+        localStorage.removeItem(key);
+      });
+      
+      // Clear old cache
+      if ('caches' in window) {
+        caches.keys().then(names => {
+          names.forEach(name => {
+            if (name.includes('brisco') || name.includes('brisc')) {
+              caches.delete(name);
+              console.log('[ROH] Cleared old cache:', name);
+            }
+          });
+        });
+      }
+      
+      // Force favicon reload
+      const favicon = document.querySelector('link[rel="icon"]') as HTMLLinkElement;
+      if (favicon) {
+        const newHref = favicon.href.split('?')[0] + '?v=' + timestamp;
+        favicon.href = newHref;
+        
+        // Force reload for Chrome
+        const link = document.createElement('link');
+        link.rel = 'icon';
+        link.href = newHref;
+        document.head.appendChild(link);
+      }
+      
+      // Force CSS cache bust
+      const stylesheets = document.querySelectorAll('link[rel="stylesheet"]');
+      stylesheets.forEach(sheet => {
+        const link = sheet as HTMLLinkElement;
+        if (link.href) {
+          link.href = link.href.split('?')[0] + '?v=' + timestamp;
+        }
+      });
+      
+      console.log('[ROH] Cache cleared and branding updated');
+    })();
+  </script>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Footer email signup functionality
+      const signupBtn = document.getElementById('signup-btn');
+      const emailInput = document.getElementById('email-signup');
+      
+      if (signupBtn && emailInput) {
+        signupBtn.addEventListener('click', () => {
+          const email = (emailInput as HTMLInputElement).value.trim();
+          
+          if (!email) {
+            alert('Please enter your email address');
+            return;
+          }
+          
+          if (!isValidEmail(email)) {
+            alert('Please enter a valid email address');
+            return;
+          }
+          
+          // GHL API Integration: Send email to GoHighLevel
+          // Example: await fetch('/api/ghl/subscribe', { method: 'POST', body: { email } })
+          
+          alert((window as any).brandConfig?.email?.thankYouMessage || 'Thanks for subscribing!');
+          (emailInput as HTMLInputElement).value = '';
+        });
+        
+        emailInput.addEventListener('keypress', (e) => {
+          if (e.key === 'Enter') {
+            signupBtn.click();
           }
         });
-      });
-    </script>
-  </body>
+      }
+    });
+    
+    // Email validation helper
+    function isValidEmail(email: string) {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return emailRegex.test(email);
+    }
+  </script>
+</body>
 </html>

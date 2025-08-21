@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://roh-one-page.vercel.app/sitemap.xml
-

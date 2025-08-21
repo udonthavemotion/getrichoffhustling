@@ -1,0 +1,629 @@
+---
+// ProductCard.astro - ROH Premium Streetwear Product Card Component
+export interface Props {
+  id: number;
+  name: string;
+  price: number;
+  frontImg: string;
+  backImg: string;
+  desc: string;
+  sizes?: string[];
+  colorways?: Array<{
+    color: string;
+    frontImg: string;
+    backImg: string;
+  }>;
+}
+
+const { id, name, price, frontImg, backImg, desc, sizes, colorways } = Astro.props;
+---
+
+<div class="product-card" data-product-id={id}>
+  <div class="product-image-container">
+    <!-- Product Image with Hover Effect -->
+    <img 
+      src={frontImg} 
+      alt={`${name} - Front View`}
+      class="product-image product-front"
+      loading="lazy"
+      decoding="async"
+      id={`product-front-${id}`}
+    />
+    <img 
+      src={backImg} 
+      alt={`${name} - Back View`}
+      class="product-image product-back"
+      loading="lazy"
+      decoding="async"
+      id={`product-back-${id}`}
+    />
+    
+    <!-- Limited Badge -->
+    <div class="limited-badge">
+      🔴 LIMITED DROP
+    </div>
+    
+    <!-- Quick View Overlay -->
+    <div class="product-overlay">
+      <div class="overlay-content">
+        <p class="overlay-text">Own the Hustle — Quick View</p>
+        <button class="quick-view-btn" aria-label={`Quick view ${name}`}>
+          QUICK VIEW
+        </button>
+      </div>
+    </div>
+  </div>
+  
+  <div class="product-info">
+    <h3 class="product-name">{name}</h3>
+    <p class="product-desc">{desc}</p>
+    <div class="product-footer">
+      <span class="product-price">💵 ${price}</span>
+      <button 
+        class="add-to-cart-btn" 
+        data-product-id={id}
+        data-product-name={name}
+        data-product-price={price}
+        data-product-image={frontImg}
+        aria-label={`Add ${name} to cart`}
+      >
+        👉 Add to Wardrobe
+      </button>
+    </div>
+    
+    {sizes && sizes.length > 0 && (
+      <div class="size-selector">
+        <span class="size-label">Sizes:</span>
+        <div class="size-options">
+          {sizes.map((size, index) => (
+            <span class={`size-option ${index === 0 ? 'active' : ''}`}>{size}</span>
+          ))}
+        </div>
+      </div>
+    )}
+    
+    {colorways && colorways.length > 0 && (
+      <div class="colorway-selector">
+        <span class="colorway-label">Colors:</span>
+        <div class="colorway-buttons">
+          {colorways.map((colorway, index) => (
+            <button 
+              class={`colorway-btn ${index === 0 ? 'active' : ''}`}
+              data-product-id={id}
+              data-colorway-index={index}
+              data-front-img={colorway.frontImg}
+              data-back-img={colorway.backImg}
+              aria-label={`Select ${colorway.color} colorway`}
+            >
+              {colorway.color}
+            </button>
+          ))}
+        </div>
+      </div>
+    )}
+  </div>
+</div>
+
+<style>
+  .product-card {
+    background: var(--bg-secondary, #1a1a1a);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(220, 20, 60, 0.2);
+    border-color: rgba(220, 20, 60, 0.3);
+  }
+  
+  .product-card:hover .product-image {
+    transform: scale(1.05);
+  }
+  
+  .product-image-container {
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: var(--bg-primary, #000000);
+  }
+  
+  .product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: all 0.4s ease;
+  }
+  
+  .product-front {
+    opacity: 1;
+  }
+  
+  .product-back {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+  }
+  
+  .product-card:hover .product-front {
+    opacity: 0;
+  }
+  
+  .product-card:hover .product-back {
+    opacity: 1;
+  }
+  
+  .limited-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: linear-gradient(135deg, #DC143C, #B22222);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  
+  .product-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1;
+  }
+  
+  .product-card:hover .product-overlay {
+    opacity: 1;
+  }
+  
+  .overlay-content {
+    text-align: center;
+    transform: translateY(20px);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .product-card:hover .overlay-content {
+    transform: translateY(0);
+  }
+  
+  .overlay-text {
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    letter-spacing: 0.5px;
+    opacity: 0.9;
+  }
+  
+  .quick-view-btn {
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.875rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .quick-view-btn:hover {
+    background: white;
+    color: black;
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+  }
+  
+  .quick-view-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.6s;
+  }
+  
+  .quick-view-btn:hover::before {
+    left: 100%;
+  }
+  
+  .product-info {
+    padding: 1.5rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .product-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary, #ffffff);
+    margin: 0 0 0.75rem 0;
+    line-height: 1.3;
+    letter-spacing: 0.3px;
+  }
+  
+  .product-desc {
+    font-size: 0.875rem;
+    color: var(--text-secondary, #cccccc);
+    line-height: 1.5;
+    margin: 0 0 1.5rem 0;
+    flex: 1;
+    opacity: 0.9;
+  }
+  
+  .product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: auto;
+  }
+  
+  .product-price {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-accent, #DC143C);
+    letter-spacing: 0.5px;
+  }
+  
+  .add-to-cart-btn {
+    background: linear-gradient(135deg, #DC143C, #B22222);
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    white-space: nowrap;
+  }
+  
+  .add-to-cart-btn:hover {
+    background: linear-gradient(135deg, #B22222, #8B0000);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(220, 20, 60, 0.3);
+  }
+  
+  .add-to-cart-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 10px rgba(220, 20, 60, 0.2);
+  }
+  
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .product-info {
+      padding: 1.25rem;
+    }
+    
+    .product-name {
+      font-size: 1rem;
+    }
+    
+    .product-desc {
+      font-size: 0.8rem;
+    }
+    
+    .product-price {
+      font-size: 1.1rem;
+    }
+    
+    .add-to-cart-btn {
+      padding: 8px 16px;
+      font-size: 0.75rem;
+    }
+    
+    .limited-badge {
+      font-size: 0.7rem;
+      padding: 3px 10px;
+    }
+  }
+  
+  /* Focus States for Accessibility */
+  .add-to-cart-btn:focus,
+  .quick-view-btn:focus {
+    outline: 2px solid #DC143C;
+    outline-offset: 2px;
+  }
+  
+  /* Loading State */
+  .product-image {
+    background: linear-gradient(90deg, #1a1a1a 0%, #2a2a2a 50%, #1a1a1a 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+  
+  .product-image[src] {
+    background: none;
+    animation: none;
+  }
+  
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+  
+  /* Colorway Selector */
+  .colorway-selector {
+    padding: 0.75rem 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.2);
+  }
+  
+  .colorway-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+  
+  .colorway-buttons {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  
+  .colorway-btn {
+    padding: 0.4rem 0.8rem;
+    background: transparent;
+    border: 1px solid var(--border-gray);
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  .colorway-btn:hover {
+    border-color: var(--text-accent);
+    color: var(--text-secondary);
+    background: rgba(220, 20, 60, 0.1);
+  }
+  
+  .colorway-btn.active {
+    background: var(--text-accent);
+    border-color: var(--text-accent);
+    color: var(--text-secondary);
+  }
+  
+  @media (max-width: 768px) {
+    .colorway-selector {
+      padding: 0.5rem 0.75rem;
+    }
+    
+    .colorway-btn {
+      padding: 0.3rem 0.6rem;
+      font-size: 0.65rem;
+    }
+  }
+  
+  /* Size Selector */
+  .size-selector {
+    padding: 0.75rem 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.15);
+  }
+  
+  .size-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+  
+  .size-options {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  
+  .size-option {
+    padding: 0.4rem 0.8rem;
+    background: transparent;
+    border: 1px solid var(--border-gray);
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  .size-option:hover {
+    border-color: var(--text-accent);
+    color: var(--text-secondary);
+    background: rgba(220, 20, 60, 0.1);
+  }
+  
+  .size-option.active {
+    background: var(--text-accent);
+    border-color: var(--text-accent);
+    color: var(--text-secondary);
+  }
+  
+  @media (max-width: 768px) {
+    .size-selector {
+      padding: 0.5rem 0.75rem;
+    }
+    
+    .size-option {
+      padding: 0.3rem 0.6rem;
+      font-size: 0.65rem;
+    }
+  }
+</style>
+
+<script>
+  // Add to cart functionality with size and color selection
+  document.addEventListener('DOMContentLoaded', () => {
+    // Size and color selection functionality
+    const productCards = document.querySelectorAll('.product-card');
+    
+    productCards.forEach(card => {
+      const productId = (card as HTMLElement).dataset.productId;
+      const frontImage = card.querySelector('.product-front') as HTMLImageElement;
+      const backImage = card.querySelector('.product-back') as HTMLImageElement;
+      
+      // Size selection
+      const sizeOptions = card.querySelectorAll('.size-option');
+      sizeOptions.forEach(option => {
+        option.addEventListener('click', () => {
+          // Remove active from all sizes in this card
+          card.querySelectorAll('.size-option').forEach(s => s.classList.remove('active'));
+          // Add active to clicked size
+          option.classList.add('active');
+        });
+      });
+      
+      // Color selection with image switching
+      const colorButtons = card.querySelectorAll('.colorway-btn');
+      colorButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          // Remove active from all colors in this card
+          card.querySelectorAll('.colorway-btn').forEach(c => c.classList.remove('active'));
+          // Add active to clicked color
+          button.classList.add('active');
+          
+          // Update images
+          const newFrontImg = (button as HTMLElement).dataset.frontImg;
+          const newBackImg = (button as HTMLElement).dataset.backImg;
+          
+          if (newFrontImg && frontImage) {
+            frontImage.src = newFrontImg;
+          }
+          if (newBackImg && backImage) {
+            backImage.src = newBackImg;
+          }
+        });
+      });
+    });
+    
+    // Add to cart functionality
+    const addToCartButtons = document.querySelectorAll('.add-to-cart-btn');
+    
+    addToCartButtons.forEach(button => {
+      button.addEventListener('click', (e) => {
+        const btn = e.target as HTMLButtonElement;
+        const productCard = btn.closest('.product-card') as HTMLElement;
+        const productId = btn.dataset.productId;
+        const baseProductName = btn.dataset.productName;
+        const productPrice = parseFloat(btn.dataset.productPrice || '0');
+        const productImage = btn.dataset.productImage;
+        
+        // Get selected size and color
+        const selectedSize = productCard?.querySelector('.size-option.active')?.textContent?.trim() || '';
+        const selectedColor = productCard?.querySelector('.colorway-btn.active')?.textContent?.trim() || '';
+        
+        // Create detailed product name with selections
+        let productName = baseProductName;
+        if (selectedColor && selectedSize) {
+          productName = `${baseProductName} - ${selectedColor} (Size: ${selectedSize})`;
+        } else if (selectedColor) {
+          productName = `${baseProductName} - ${selectedColor}`;
+        } else if (selectedSize) {
+          productName = `${baseProductName} (Size: ${selectedSize})`;
+        }
+        
+        // Get current image source (in case color was changed)
+        const currentImage = productCard?.querySelector('.product-front') as HTMLImageElement;
+        const currentImageSrc = currentImage?.src || productImage;
+        
+        if (productId && productName && productPrice && currentImageSrc) {
+          // Add to cart logic (integrates with existing cart system)
+          const product = {
+            id: parseInt(productId),
+            name: productName,
+            price: productPrice,
+            image: currentImageSrc,
+            quantity: 1,
+            selectedSize: selectedSize,
+            selectedColor: selectedColor
+          };
+          
+          // Trigger add to cart event
+          const addToCartEvent = new CustomEvent('addToCart', {
+            detail: product
+          });
+          
+          document.dispatchEvent(addToCartEvent);
+          
+          // Visual feedback
+          const originalText = btn.textContent;
+          btn.textContent = 'ADDED!';
+          btn.style.background = 'linear-gradient(135deg, #228B22, #006400)';
+          
+          setTimeout(() => {
+            btn.textContent = originalText;
+            btn.style.background = '';
+          }, 1500);
+        }
+      });
+    });
+    
+    // Quick view functionality
+    const quickViewButtons = document.querySelectorAll('.quick-view-btn');
+    
+    quickViewButtons.forEach(button => {
+      button.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        
+        const productCard = button.closest('.product-card') as HTMLElement;
+        const productId = productCard?.dataset.productId;
+        
+        if (productId) {
+          // Trigger quick view event
+          const quickViewEvent = new CustomEvent('quickView', {
+            detail: { productId: parseInt(productId) }
+          });
+          
+          document.dispatchEvent(quickViewEvent);
+        }
+      });
+    });
+  });
+</script>
